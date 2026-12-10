@@ -1,0 +1,32 @@
+provider: x402-fored-id
+docs_url: https://x402.fored.id/.well-known/x402
+status: draft
+
+auth:
+  location: header
+  format: "X-PAYMENT: <x402-base-or-polygon-usdc-payment-payload>"
+  bad_key_behavior: "Returns HTTP 402 Payment Required with machine-readable x402 payment requirements JSON (Base and Polygon USDC) when X-PAYMENT header is missing or invalid."
+
+pricing:
+  model: per_call
+  amount: 0.001
+  currency: USD
+  free_tier: "Discovery manifest (/.well-known/x402), MCP tool list (/mcp), and health endpoints are free; paid developer and security routes start at $0.001 USDC per call."
+  source_url: https://x402.fored.id/.well-known/x402
+  checked: 2026-12-10
+
+endpoints:
+  - id: x402-fored-id.discovery
+    method: GET
+    path: /.well-known/x402
+    summary: "Returns the full x402 service manifest covering 334+ Base and Polygon USDC paid developer and security API routes."
+    params: []
+    note: "Free discovery endpoint; no API key or signup required."
+  - id: x402-fored-id.mcp
+    method: POST
+    path: /mcp
+    summary: "Streamable HTTP Model Context Protocol (MCP) server exposing 663+ developer, web, and security tools with pay-per-call x402 USDC settlement."
+    params: []
+    note: "Source and tooling available at https://github.com/foredstudio/oleg-x402-tools"
+
+base_url: https://x402.fored.id
