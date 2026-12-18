@@ -9,7 +9,7 @@ Developer guide for the **Seedance 2.6 API** through [MuAPI](https://muapi.ai/se
 
 ## Endpoints
 
-All endpoints are `POST https://api.muapi.ai/api/v1/<endpoint>` with an `x-api-key` header.
+All endpoints are `POST https://api.muapi.ai/api/v1/<endpoint>` with an `x-api-key` header. Every mode is available on two routes: the standard endpoints `seedance-2.6-<mode>` (for example `seedance-2.6-text-to-video`) and the international route `seedance-2.6-intl-<mode>`, which takes the same parameters and is billed at the same rates. The table lists the international names; drop `intl-` for the standard route.
 
 | Endpoint | Mode | Key inputs |
 | --- | --- | --- |
@@ -24,15 +24,15 @@ Common fields: `resolution` (`720p` default, `1080p`, `4k`), `duration` (4–30 
 
 ## Pricing
 
-Billed per second.
+Billed per second of output. Standard and international endpoints carry a standing **5% off**: list price struck through, you pay the discounted rate.
 
 | Resolution | No reference video | With reference / source video |
 | --- | --- | --- |
-| 720p | $0.38/s | $0.23/s |
-| 1080p | $0.95/s | $0.575/s |
-| 4K | $1.52/s | $0.92/s |
+| 720p | ~~$0.38/s~~ **$0.361/s** | ~~$0.23/s~~ **$0.2185/s** |
+| 1080p | ~~$0.95/s~~ **$0.9025/s** | ~~$0.575/s~~ **$0.54625/s** |
+| 4K | ~~$1.52/s~~ **$1.444/s** | ~~$0.92/s~~ **$0.874/s** |
 
-- A 5-second 720p clip costs $1.90; a 5-second 4K clip costs $7.60.
+- A 5-second 720p clip costs $1.805 (list $1.90); a 5-second 4K clip costs $7.22 (list $7.60).
 - With reference or source video, the lower rate applies to both the billed reference footage and the output. Each reference clip counts at least 2 seconds, lengths are added and rounded up (capped at 30 seconds), and billed input is at least two thirds of the requested output.
 - Reference images and audio add no charge.
 - Video edit and video extend always bill the source video as reference footage.
@@ -74,7 +74,7 @@ See the [video generation guide](https://muapi.ai/docs/video-generation) for the
 
 ## Relaxed-moderation tier
 
-[Seedance-2.6-Spicy-API](https://github.com/Anil-matcha/Seedance-2.6-Spicy-API) covers the same six endpoints (`seedance-2.6-spicy-*`) with relaxed content moderation, priced 15% above the standard tier. See the [Seedance 2.6 Spicy page](https://muapi.ai/seedance-2.6-spicy).
+[Seedance-2.6-Spicy-API](https://github.com/Anil-matcha/Seedance-2.6-Spicy-API) covers the same six endpoints (`seedance-2.6-spicy-*`) with relaxed content moderation, priced 15% above the standard list price and without the 5% discount. See the [Seedance 2.6 Spicy page](https://muapi.ai/seedance-2.6-spicy).
 
 ## FAQ
 
